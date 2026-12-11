@@ -67,7 +67,7 @@ static std::string cifrar(const std::string& senha, const std::string& mensagem)
 }
 static std::string decifrar(const std::string& senha, const std::string& pacoteB64) {
     Bytes bruto = unb64(pacoteB64);
-    if (bruto.size() < 48) throw std::runtime_error("pacote invalido");
+    if (bruto.size() < 48 || b64(bruto) != pacoteB64) throw std::runtime_error("pacote invalido");
     Bytes nonce(bruto.begin(), bruto.begin() + 16);
     Bytes tag(bruto.begin() + 16, bruto.begin() + 48);
     Bytes cifrado(bruto.begin() + 48, bruto.end());
