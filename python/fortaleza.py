@@ -24,7 +24,9 @@ def cifrar(senha: str, mensagem: str) -> str:
     tag = hmac.new(mac, nonce + cifrado, hashlib.sha256).digest()
     return base64.b64encode(nonce + tag + cifrado).decode()
 def decifrar(senha: str, pacote: str) -> str:
-    bruto = base64.b64decode(pacote)
+    bruto = base64.b64decode(pacote, validate=True)
+    if base64.b64encode(bruto).decode() != pacote:
+        raise ValueError('pacote nao canonico')
     nonce, tag, cifrado = bruto[:16], bruto[16:48], bruto[48:]
     enc, mac = _chaves(senha, nonce)
     esperado = hmac.new(mac, nonce + cifrado, hashlib.sha256).digest()
