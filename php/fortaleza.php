@@ -25,7 +25,7 @@ function cifrar(string $senha, string $mensagem): string {
 }
 function decifrar(string $senha, string $pacote): string {
     $bruto = base64_decode($pacote, true);
-    if ($bruto === false || strlen($bruto) < 48) throw new RuntimeException('pacote invalido');
+    if ($bruto === false || strlen($bruto) < 48 || base64_encode($bruto) !== $pacote) throw new RuntimeException('pacote invalido');
     $nonce = substr($bruto, 0, 16); $tag = substr($bruto, 16, 32); $cifrado = substr($bruto, 48);
     [$enc, $mac] = chaves($senha, $nonce);
     $esperado = hash_hmac('sha256', $nonce . $cifrado, $mac, true);
