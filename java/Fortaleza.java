@@ -54,6 +54,8 @@ public class Fortaleza {
     }
     static String decifrar(String senha, String pacoteB64) throws Exception {
         byte[] bruto = Base64.getDecoder().decode(pacoteB64);
+        if (bruto.length < 48 || !Base64.getEncoder().encodeToString(bruto).equals(pacoteB64))
+            throw new SecurityException("pacote invalido");
         byte[] nonce = Arrays.copyOfRange(bruto, 0, 16);
         byte[] tag = Arrays.copyOfRange(bruto, 16, 48);
         byte[] cifrado = Arrays.copyOfRange(bruto, 48, bruto.length);
