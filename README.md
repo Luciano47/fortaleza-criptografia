@@ -40,6 +40,20 @@ Roda o teste de cada linguagem **e** a compatibilidade cruzada:
 cada uma cifra e as outras quatro decifram.
 Resultado: **25/25 verificações aprovadas — 🏰✅ FORTALEZA APROVADA**.
 
+## Bateria de ataques contra a barreira 🛡️
+```bash
+python3 testar_barreira.py
+```
+Ataques **simulados** (nenhum vírus/malware real): força bruta com
+20 senhas comuns, adulteração de bits em 56 posições, truncamento,
+pacotes lixo, mistura/replay de pacotes, cargas de SQL injection,
+XSS, comando shell e nota de resgate como conteúdo, mensagem
+gigante e senha quase certa.
+Resultado: **9/9 ataques bloqueados — 🏰🛡️ BARREIRA APROVADA**.
+A bateria inclusive achou e corrigiu uma falha real: pacote com
+lixo colado no fim do base64 era aceito — agora as 5 linguagens
+exigem o pacote no formato exato.
+
 ## Honestidade técnica
 Este é um protocolo educacional construído com primitivas padrão
 (SHA-256/HMAC/PBKDF2) seguindo os princípios acima. Para produção
