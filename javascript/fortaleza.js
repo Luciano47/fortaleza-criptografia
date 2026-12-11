@@ -27,6 +27,7 @@ function cifrar(senha, mensagem) {
 }
 function decifrar(senha, pacote) {
   const bruto = Buffer.from(pacote, 'base64');
+  if (bruto.length < 48 || bruto.toString('base64') !== pacote) throw new Error('pacote invalido');
   const nonce = bruto.subarray(0, 16), tag = bruto.subarray(16, 48), cifrado = bruto.subarray(48);
   const [enc, mac] = chaves(senha, nonce);
   const esperado = crypto.createHmac('sha256', mac).update(Buffer.concat([nonce, cifrado])).digest();
